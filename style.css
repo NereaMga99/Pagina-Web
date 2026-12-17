@@ -1299,3 +1299,326 @@ footer p {
     color: #1e40af;
 }
 }
+
+/* =====================================================
+   PRODUCTOS DESTACADOS DE LA TIENDA (portada)
+   ===================================================== */
+.productos-destacados {
+    width: 100%;
+    margin: 30px 0;
+    padding: 36px 24px;
+}
+
+.productos-destacados > h2 {
+    margin: 0 0 24px;
+    text-align: center;
+    font-size: 1.9rem;
+    color: #5d3a3a;
+}
+
+/* Una columna: la baraja arriba (grande) y el libro debajo (compacto) */
+.productos-destacados .productos-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.productos-destacados .producto {
+    display: grid;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* BARAJA: banda principal a todo el ancho del contenedor */
+.productos-destacados .producto-principal {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    padding: clamp(24px, 3.5vw, 40px);
+    background-color: white;
+    border: 1px solid #cdbb9e;
+}
+
+/* LIBRO: tarjeta compacta y discreta */
+.productos-destacados .producto-secundario {
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: 24px;
+    padding: 20px 28px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid #e6d9c9;
+}
+
+.productos-destacados .producto-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.productos-destacados .producto-visual img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.productos-destacados .producto-principal img {
+    max-width: 390px;
+    max-height: 340px;
+}
+
+.productos-destacados .producto-secundario img {
+    max-width: 280px;
+    max-height: 310px;
+}
+
+.productos-destacados .producto-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.productos-destacados .producto-categoria {
+    font-family: sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #80674d;
+    margin: 0 0 8px;
+}
+
+.productos-destacados .producto h3 {
+    font-size: 1.35rem;
+    font-weight: normal;
+    line-height: 1.2;
+    color: #5d3a3a;
+    margin: 0 0 12px;
+}
+
+.productos-destacados .producto-principal h3 {
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    margin-bottom: 16px;
+}
+
+.productos-destacados .producto-descripcion {
+    color: #404040;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 18px;
+}
+
+.productos-destacados .producto-principal .producto-descripcion {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.productos-destacados .producto-cta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.productos-destacados .producto-precio {
+    color: #1a1a1a;
+    font-size: 1.3rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.productos-destacados .producto-principal .producto-precio {
+    font-size: 1.9rem;
+}
+
+/* Botones en forma de píldora, como el resto de la web */
+.productos-destacados .producto-boton {
+    display: inline-block;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: #1e40af;
+    border: 1px solid #1e40af;
+    padding: 0.7rem 1.6rem;
+    background-color: transparent;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.productos-destacados .producto-principal .producto-boton {
+    background-color: #1e40af;
+    color: white;
+    padding: 0.9rem 1.65rem;
+    font-size: 1rem;
+}
+
+.productos-destacados .producto-boton:hover {
+    background-color: #1e40af;
+    color: white;
+}
+
+.productos-destacados .producto-principal .producto-boton:hover {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.productos-destacados .producto-boton:focus-visible {
+    outline: 2px solid #1e40af;
+    outline-offset: 4px;
+}
+
+/* Tablet: se reduce la columna de imagen sin desbordar la tarjeta */
+@media (max-width: 900px) {
+    .productos-destacados {
+        padding: 32px 16px;
+    }
+
+    .productos-destacados .producto-secundario {
+        grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+        gap: 20px;
+        padding: 24px;
+    }
+}
+
+/* Móvil: imagen, información y compra en una sola columna */
+@media (max-width: 768px) {
+    .productos-destacados .productos-grid {
+        max-width: 600px;
+        gap: 16px;
+    }
+
+    .productos-destacados .producto-principal,
+    .productos-destacados .producto-secundario {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: clamp(16px, 4vw, 24px);
+        text-align: center;
+    }
+
+    .productos-destacados .producto-principal img {
+        max-width: min(100%, 340px);
+        max-height: 300px;
+    }
+
+    .productos-destacados .producto-secundario img {
+        max-width: min(100%, 250px);
+        max-height: 280px;
+    }
+
+    .productos-destacados .producto-info {
+        align-items: center;
+    }
+
+    .productos-destacados .producto-cta {
+        justify-content: center;
+    }
+
+    .productos-destacados .producto-principal h3 {
+        font-size: clamp(1.65rem, 5vw, 2.2rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .productos-destacados {
+        padding: 28px 12px;
+    }
+
+    .productos-destacados .producto-cta {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .productos-destacados .producto-boton {
+        width: 100%;
+        padding: 0.8rem 1rem;
+    }
+}
+
+/* Evitar desbordamientos del menú y el pie de la página principal */
+@media (min-width: 769px) and (max-width: 900px) {
+    body:has(.productos-destacados) .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        background-color: #f5e1b5;
+        border-top: 1px solid #ccc;
+        z-index: 1000;
+    }
+
+    body:has(.productos-destacados) .nav-menu.active {
+        display: flex;
+        flex-direction: column;
+    }
+
+    body:has(.productos-destacados) .nav-menu ul {
+        flex-direction: column;
+        padding: 0;
+        margin: 0;
+        text-align: center;
+    }
+
+    body:has(.productos-destacados) .hamburger {
+        display: block;
+    }
+}
+
+@media (max-width: 900px) {
+    body:has(.productos-destacados) .footer-menu {
+        flex-wrap: wrap;
+        padding: 0 12px;
+    }
+
+    body:has(.productos-destacados) .footer-menu li {
+        white-space: normal;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+}
+
+.productos-destacados {
+    margin-bottom: 0;
+    padding-bottom: 20px;
+}
+
+.productos-destacados + .servicios-container {
+    padding-top: 12px;
+}
+
+.productos-destacados + .servicios-container > .servicios-row:first-child {
+    padding-top: 12px;
+}
+
+@media (max-width: 768px) {
+    .productos-destacados {
+        padding-bottom: 10px;
+    }
+
+    .productos-destacados + .servicios-container {
+        padding-top: 10px;
+    }
+
+    .productos-destacados + .servicios-container > .servicios-row:first-child {
+        padding-top: 10px;
+    }
+}
